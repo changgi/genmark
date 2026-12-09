@@ -1,0 +1,16 @@
+{
+  "name": "genmark",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Genmark — AI 생성물 표시·고지 대장의 사전 고지·표시·문구·인식 방식·기계 판독·실사·예외·검수를 여덟 신호로 판정하는 정적 도구 (KO/EN, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run --pool=forks",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}

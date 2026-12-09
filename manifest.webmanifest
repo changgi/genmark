@@ -1,0 +1,22 @@
+{
+  "name": "genmark",
+  "short_name": "Genmark",
+  "description": "AI 생성물 표시·고지 대장의 사전 고지·표시·문구·인식 방식·기계 판독·실사·예외·검수를 판정하고 다시 볼 결과물을 짚습니다.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ea",
+  "theme_color": "#234b39",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

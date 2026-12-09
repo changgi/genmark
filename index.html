@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genmark — 이 결과물은 AI가 만들었다고 밝혔나</title>
+<meta name="description" content="AI 생성물 표시·고지 대장을 붙여넣으면 사전 고지, 결과물 표시, 표시 문구, 인식 방식, 기계 판독, 실사·딥페이크, 대상·예외, 검수·기록을 여덟 신호로 판정하고 다시 볼 결과물을 행 번호로 짚어 줍니다. 대장은 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/genmark/">
+<meta name="theme-color" content="#f4f1e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Genmark">
+<meta property="og:title" content="이 결과물은 AI가 만들었다고 밝혔나">
+<meta property="og:description" content="사전 고지·결과물 표시·문구·인식 방식·기계 판독·딥페이크·예외·검수를 여덟 신호로. 대장은 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/genmark/">
+<meta property="og:image" content="https://changgi.github.io/genmark/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Genmark 화면 — 결과물별 점수와 여덟 신호 판정">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Genmark — 이 결과물은 AI가 만들었다고 밝혔나">
+<meta name="twitter:description" content="표시 없는 AI 결과물·기계 판독만 한 표시·부당한 예외를 한 화면에서. 브라우저 안에서만.">
+<meta name="twitter:image" content="https://changgi.github.io/genmark/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #24523f; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+  #projects .legend li[data-k="watch"] i { background: #8a6410; }
+  #projects .legend li[data-k="tight"] i { background: #24523f; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">표시 대장 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Genmark 홈">
+      <span class="brand__mark" aria-hidden="true">GM</span>
+      <span class="brand__name"><b>Genmark</b><span>AI 생성물 표시 점검</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">대장</a>
+      <a href="#scorecard">판정</a>
+      <a href="#projects">결과물 목록</a>
+      <a href="#fixes">할 일</a>
+      <a href="#report">보고서</a>
+      <a href="#method">규칙</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">One asset ledger, eight checks</p>
+      <h1 id="hero-title">이 결과물은<br>AI가 만들었다고 밝혔나</h1>
+      <p class="lede">AI 생성물 표시·고지 대장을 그대로 넣으면 결과물마다 여덟 신호 — 사전 고지, 결과물 표시, 표시 문구, 인식 방식, 기계 판독, 실사·딥페이크, 대상·예외, 검수·기록 — 를 견주어 다시 볼 결과물을 가려냅니다. 표시 없는 결과물, 기계 판독만 하고 안내 문구가 없는 표시, 배포 채널과 맞지 않는 내부용 예외를 행 번호로 적고, 고칠 순서를 남깁니다. 대장은 저장되지도 전송되지도 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-bad" type="button">바로 판정하기</button>
+        <a class="btn ghost" href="#input">내 대장 넣기</a>
+        <a class="btn ghost" href="#method">판정 규칙</a>
+      </div>
+      <ul class="proof">
+        <li><b>8</b><span>판정 신호</span></li>
+        <li><b>10</b><span>표본 결과물</span></li>
+        <li><b>16</b><span>지적</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 표시 대장 판정 요약">
+      <div class="specimen__head">
+        <b>표본 · 한빛기록원 2026년 대장</b>
+        <span>10행 · 13열</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">C</span>
+          <span class="specimen__num">62.8</span>
+          <span class="specimen__unit">/ 100<br>지적 16건</span>
+        </div>
+        <ul class="axis-mini" aria-label="여덟 신호 가운데 넷">
+          <li data-on="0"><i></i>사전 고지</li>
+          <li data-on="0"><i></i>결과물 표시</li>
+          <li data-on="0"><i></i>표시 문구</li>
+          <li data-on="0"><i></i>기계 판독</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>결과물</th><th>표시</th><th>방식</th></tr></thead>
+          <tbody>
+            <tr><td>축제 포스터</td><td>표시</td><td>가시</td></tr>
+            <tr><td>숏영상</td><td>없음</td><td>—</td></tr>
+            <tr><td>인물 아바타</td><td>표시</td><td>메타</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>표시 있음 <b>7/10</b></span><span>사전 고지 <b>7/10</b></span><span>기계 판독 <b>3/10</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 대장</p>
+      <h2 id="input-title">표시 대장을 그대로 넣으세요</h2>
+      <p class="sec__lede">머리글 한 줄과 결과물마다 한 줄이면 됩니다. 쉼표와 탭을 모두 받고, 엑셀에서 복사한 표를 붙여넣어도 됩니다. 생성형AI·사전고지·결과물표시에는 예·아니오, 표시방식에는 가시·메타데이터·가시 + C2PA, 표시문구에는 실제로 붙인 문장, 기계판독에는 C2PA·워터마크·메타데이터·없음, 실사구분에는 예·아니오, 예외사유에는 해당없음·내부용·명백을 적으면 됩니다. 대장은 브라우저 안에서만 읽습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>AI 생성물 표시·고지 대장</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain"><span>대장 파일 고르기</span></label>
+        <button class="btn small ghost" id="sample-bad-2" type="button">표본 — 손볼 곳이 많은 대장</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 요건을 갖춘 대장</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">판정하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">AI 생성물 표시·고지 대장</label>
+      <textarea id="doc-text" cols="120" rows="14" spellcheck="false"></textarea>
+      <p class="hint" id="input-hint">머리글 예 — 결과물ID, 결과물명, 유형, 생성형AI, 사전고지, 결과물표시, 표시방식, 표시문구, 기계판독, 실사구분, 예외사유, 배포채널, 검수. 열 이름이 조금 달라도 알아보고, 없는 열은 건너뜁니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 판정</p>
+      <h2 id="score-title">이 대장은 표시 의무를 지켰나</h2>
+      <p class="sec__lede">점수는 여덟 신호의 합입니다. 점수와 별도로, 이 도구가 보지 못하는 것(실제 화면에서 문구가 보이는지, 워터마크가 살아 있는지, 예외가 정당한지)을 늘 함께 적습니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>AI 생성물 표시 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여덟 신호</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="sec" aria-labelledby="projects-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 결과물</p>
+      <h2 id="projects-title">어느 결과물부터 다시 볼까</h2>
+      <p class="sec__lede">막대 하나가 결과물 하나이고, 길이는 그 행의 점수입니다. 점수가 낮은 결과물부터 표시를 고치면 대장 전체가 가장 빨리 올라갑니다. 90점 아래 행은 표시를 붙였습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>행별 점수</h3><span class="panel__note" id="map-note">—</span></div>
+      <div class="sbar" id="row-chart" aria-live="polite"></div>
+      <ul class="legend">
+        <li data-k="ok"><i></i>90점 이상</li>
+        <li data-k="watch"><i></i>75–90점</li>
+        <li data-k="tight"><i></i>75점 미만</li>
+      </ul>
+      <ul class="vc-kpis">
+        <li><b id="k-rows">0</b><span>결과물 수</span></li>
+        <li><b id="k-avg">—</b><span>행 평균</span></li>
+        <li><b id="k-worst">—</b><span>가장 낮은 행</span></li>
+        <li><b id="k-flagged">—</b><span>90점 미만</span></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>고지·표시·문구·기계 판독</h3>
+        <div class="toolbar__right">
+          <div class="segmented" role="group" aria-label="문제 유형 필터">
+            <button class="seg2" data-code="all" aria-pressed="true" type="button">전체</button>
+            <button class="seg2" data-code="notice" aria-pressed="false" type="button">고지</button>
+            <button class="seg2" data-code="label" aria-pressed="false" type="button">표시</button>
+            <button class="seg2" data-code="method" aria-pressed="false" type="button">방식</button>
+          </div>
+          <span class="panel__note" id="ident-note">—</span>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="grid grid--tight" id="ident-table">
+          <thead><tr><th>결과물</th><th>유형</th><th>고지</th><th>표시</th><th>방식</th><th>판정</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" id="ident-hint">—</p>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="sec sec--alt" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 할 일</p>
+      <h2 id="fixes-title">이번에 고칠 세 가지</h2>
+      <p class="sec__lede">점수를 가장 많이 잃은 신호부터 정합니다. 고친 뒤 같은 대장을 다시 넣어 점수와 지적 행 수가 어떻게 움직이는지 남기세요.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">문장마다 그 숫자가 나온 조건(결과물 수, 적용한 규칙과 그 근거)을 함께 적습니다. 이 보고서는 법률 판단이나 표시 적정성 감정을 대신하지 않고, 배포 전 점검 회의에 올릴 근거만 남깁니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec sec--alt" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 규칙</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>고지와 표시는 다른 의무다</h3>
+        <p>인공지능기본법 제31조는 ① 생성형 AI를 이용한 제품·서비스임을 이용자에게 사전에 고지하는 것과 ② 결과물이 생성형 AI로 만들어졌다는 사실을 표시하는 것을 나누어 둡니다. 그래서 이 도구는 “사전고지”와 “결과물표시”를 따로 셉니다. 둘 중 하나만 되어 있으면 그 행은 낮게 떨어집니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>기계가 읽는 표시만으로는 부족하다</h3>
+        <p>시행령 제23조는 사람이 인식하는 방법 또는 기계가 판독하는 방법을 허용하되, 기계 판독을 택하면 결과물이 생성형 AI로 만들어졌다는 사실을 안내 문구·음성 등으로 1회 이상 제공하도록 합니다. 메타데이터·C2PA만 있고 화면에 아무 문구가 없으면 높음으로 셉니다. 실제와 구분하기 어려운 음향·이미지·영상은 제31조③에 따라 더 분명하게 표시해야 합니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>대장은 남지 않는다</h3>
+        <p>붙여넣은 대장은 브라우저 안에서만 읽고, 판정이 끝나면 아무것도 저장하지 않습니다. 내려받는 보고서·CSV는 사용자가 직접 저장할 때만 만들어집니다. 표본은 모두 가상 기관(한빛기록원)의 가상 결과물이며, 실제 작품·인물·기관과 관계가 없습니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d3b34" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>이 도구는 대장에 적힌 값만 봅니다. 화면에서 문구가 실제로 보이는지, 워터마크가 결과물에 살아 있는지, 예외 사유가 정당한지는 확인하지 못합니다. 기관의 표시 지침이나 계약 조건이 이 기준과 다르면 그것을 먼저 따르세요. 이 페이지는 법률 자문이 아닙니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Genmark</strong>
+        <p>AI 생성물 표시·고지 대장에서 사전 고지, 결과물 표시, 표시 문구, 인식 방식, 기계 판독, 실사·딥페이크, 대상·예외, 검수·기록을 여덟 신호로 판정하고 다시 볼 결과물을 짚는 정적 페이지입니다. 대장을 저장하거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/genmark">GitHub 저장소</a>
+        <a href="https://github.com/changgi/genmark/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/genmark/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 기준</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#e6efe9;color:#1d3b34">이 도구는 브라우저에서 대장을 셉니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261209a"></script>
+</body>
+</html>
